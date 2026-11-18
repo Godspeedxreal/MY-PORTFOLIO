@@ -76,7 +76,13 @@ A sales analysis project exploring transaction performance, revenue, profit, pro
 
 ---
 
-### 3. More Projects in Progress
+### 3. RetailPulse Studio
+
+Explore three linked retail reporting pages covering sales against target, customer and product performance, and inventory. The browser demo includes the editable workbook and a workspace for planning the Power BI implementation.
+
+[Open the dashboard](https://godspeedxreal.github.io/MY-PORTFOLIO/projects/retailpulse/) · [Read the case study and run locally](projects/retailpulse/README.md)
+
+### More Projects in Progress
 
 I am developing additional Power BI and SQL case studies. New projects will be published as they are completed, with their business questions, data preparation steps, analysis, visualizations, and findings.
 
