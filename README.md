@@ -82,6 +82,16 @@ Explore three linked retail reporting pages covering sales against target, custo
 
 [Open the dashboard](https://godspeedxreal.github.io/MY-PORTFOLIO/projects/retailpulse/) · [Read the case study and run locally](projects/retailpulse/README.md)
 
+---
+
+### 4. Tyson Foods Financial & Segment Performance
+
+**Tools:** Excel · Python · SEC EDGAR / XBRL · Interactive web dashboard
+
+An independent case study of Tyson Foods’ published filings. It tracks five years of consolidated performance and compares the Chicken segment with Tyson’s other businesses on a consistent reporting basis. It also documents the data cleaning and reconciliation behind the charts.
+
+[Open the interactive dashboard](https://godspeedxreal.github.io/MY-PORTFOLIO/projects/tyson-foods/) · [View the case study and Excel workbook](https://github.com/Godspeedxreal/tyson-foods-performance-dashboard)
+
 ### More Projects in Progress
 
 I am developing additional Power BI and SQL case studies. New projects will be published as they are completed, with their business questions, data preparation steps, analysis, visualizations, and findings.

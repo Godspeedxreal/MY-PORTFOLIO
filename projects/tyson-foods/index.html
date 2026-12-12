@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tyson Foods | Financial Performance Dashboard</title>
+<style>
+:root{--navy:#12233f;--ink:#182a43;--muted:#4a5b72;--teal:#067a71;--blue:#245ab2;--orange:#ae561e;--paper:#f2f6fa;--line:#d8e1ed;--white:#fff;--muted-light:#dae9f9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:#174c9c;text-underline-offset:.2em}a:hover{color:#073269}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ac4f11;outline-offset:3px}.shell{max-width:1250px;margin:auto;padding:0 28px}.hero{background:var(--navy);color:var(--white);padding:36px 0 30px}.eyebrow{font-size:.75rem;font-weight:750;letter-spacing:.14em;color:#a9ded6;text-transform:uppercase}h1{font-size:clamp(1.8rem,4.8vw,3.25rem);line-height:1.07;margin:.38em 0 .2em;letter-spacing:-.035em}h2{font-size:1.25rem;margin:0}.hero p{color:var(--muted-light);margin:.5rem 0 0}.nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:17px}.nav a{color:#dbeafb}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:20px 0 14px}.controls label{font-weight:750}select{font:inherit;color:var(--ink);background:white;border:1px solid #7e9a94;border-radius:5px;padding:8px 11px;font-weight:700}#period-note{color:var(--muted);font-size:.9rem}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card,.panel{background:white;border:1px solid var(--line);border-radius:10px}.card{border-top:4px solid var(--teal);padding:13px 16px}.card h2{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--teal)}.card strong{font-size:clamp(1.26rem,3.2vw,2.1rem);letter-spacing:-.03em;display:block;margin:.1rem 0}.card small{color:var(--muted);display:block}.section{margin:25px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.section p{color:var(--muted);margin:0;font-size:.9rem}.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{padding:16px;min-width:0}.panel h3{font-size:1rem;margin:0 0 4px}.panel p{font-size:.89rem;color:var(--muted);margin:0}.chart{display:block;width:100%;height:auto;margin-top:7px}.tablewrap{overflow:auto;border-radius:9px;border:1px solid var(--line);background:white}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}thead{background:var(--navy);color:white}th,td{padding:10px 13px;border-bottom:1px solid var(--line)}tbody tr:last-child td,tbody tr:last-child th{border-bottom:none}th:first-child,td:first-child{text-align:left}tbody th{font-weight:600}tr.chicken{background:#e2f3ee;color:#07554f}td.neg{font-variant-numeric:tabular-nums}.tip{background:#ffebd8;color:#68320f;border-left:4px solid#bb6225;padding:11px 13px;border-radius:3px;margin-top:14px}.chooser{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.chooser label{font-weight:700}.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}.swatch{display:inline-block;width:10px;height:10px;margin-right:4px;border-radius:2px}.sources{margin:27px 0;padding:16px 20px;background:white;border:1px solid var(--line);border-radius:10px}.sources li{margin:.4rem 0}footer{padding:0 0 24px;color:var(--muted);font-size:.85rem}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;clip:rect(0,0,0,0);overflow:hidden}@media(max-width:760px){.shell{padding:0 15px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:1fr}.hero{padding:24px 0}.panel{padding:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="shell">
+<div class="eyebrow">Independent portfolio case study • SEC EDGAR data</div>
+<h1>Tyson Foods | Performance Dashboard</h1>
+<p>Consolidated performance FY2022–FY2026 and segment detail FY2024–FY2026.</p>
+<nav class="nav" aria-label="Dashboard sections"><a href="#consolidated">Consolidated</a><a href="#business-segments">Business segments</a><a href="#sources">Sources &amp; definitions</a></nav>
+</div></header>
+<main class="shell">
+<noscript><p class="tip">This local dashboard needs JavaScript enabled. The Excel workbook and cleaned CSVs in the repository provide the same data without the browser dashboard.</p></noscript>
+<section id="consolidated" aria-labelledby="consolidated-title">
+<h2 id="consolidated-title" class="sr-only">Consolidated performance</h2>
+<div class="controls"><label for="fy">Reporting year</label><select id="fy"></select><span id="period-note"></span></div>
+<div class="cards" id="kpis" aria-live="polite"></div>
+<div class="section"><h2>Consolidated trends</h2><p>USD millions • selected fiscal year highlighted</p></div>
+<div class="charts">
+<article class="panel"><h3>Net sales</h3><p>Fiscal year as reported</p><svg id="sales-chart" class="chart"></svg></article>
+<article class="panel"><h3>Operating income</h3><p>Includes losses where reported</p><svg id="op-chart" class="chart"></svg></article>
+</div>
+</section>
+<section id="business-segments" aria-labelledby="segments-title">
+<div class="section"><h2 id="segments-title">Business segments</h2><p>FY2024–FY2026 only • USD millions except margins</p></div>
+<div id="segments-note" class="sr-only" aria-live="polite"></div>
+<div class="tablewrap" role="region" aria-label="Scrollable business segment performance table" tabindex="0"><table>
+<caption id="segment-caption" class="sr-only">Segment performance</caption>
+<thead><tr><th scope="col">Segment</th><th scope="col">Segment sales</th><th scope="col">External sales</th><th scope="col">Operating income</th><th scope="col">Operating margin</th></tr></thead><tbody id="segment-rows"></tbody>
+</table></div>
+<p class="tip"><strong>Keep sales bases separate:</strong> Segment sales include internal transfers; external sales exclude them. FY2026 had 53 weeks versus 52 for earlier years shown.</p>
+<div class="section"><h2>Segment spotlight &amp; cash flow</h2><div class="chooser"><label for="segment">Spotlight segment</label><select id="segment"></select></div></div>
+<div class="charts">
+<article class="panel"><h3 id="spotlight-title">Segment operating margin</h3><p>Segment operating income divided by segment sales</p><svg id="segment-chart" class="chart"></svg></article>
+<article class="panel"><h3>Cash from operations vs. capex</h3><p>USD millions</p><svg id="cash-chart" class="chart"></svg>
+<div class="legend"><span><i class="swatch" style="background:#067a71"></i>Operating cash flow</span><span><i class="swatch" style="background:#ae561e"></i>Capital expenditures</span></div></article>
+</div>
+</section>
+<section class="sources" id="sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources &amp; definitions</h2>
+<ul>
+<li><a href="https://data.sec.gov/api/xbrl/companyfacts/CIK0000100493.json">SEC EDGAR Company Facts: Tyson Foods (CIK 0000100493)</a>, with fiscal-year values selected from annual filings.</li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/100493/000010049326000079/tsn-20261003.htm">Tyson Foods FY2026 Form 10-K, Note 17</a>, with comparative business segment results.</li>
+<li>Cash flow proxy is operating cash flow minus capital expenditures. It is neither operating income nor a reported GAAP metric.</li>
+<li>Figures are in USD millions except where marked percent. Parentheses denote negative values. This is an independent educational project, not an official Tyson Foods dashboard.</li>
+</ul>
+</section>
+<footer>Public financial filing data • No investment recommendation</footer>
+</main>
+<script id="embedded-data" type="application/json">{"annual":[{"fy":2022,"end":"2022-10-01","weeks":52,"sales":53282.0,"op":4410.0,"net":3238.0,"ocf":2687.0,"capex":1887.0,"fcf":800.0,"margin":0.08276716339476746},{"fy":2023,"end":"2023-09-30","weeks":52,"sales":52881.0,"op":-395.0,"net":-648.0,"ocf":1752.0,"capex":1939.0,"fcf":-187.0,"margin":-0.007469601558215616},{"fy":2024,"end":"2024-09-28","weeks":52,"sales":53309.0,"op":1409.0,"net":800.0,"ocf":2590.0,"capex":1132.0,"fcf":1458.0,"margin":0.026430809056632087},{"fy":2025,"end":"2025-09-27","weeks":52,"sales":54441.0,"op":1098.0,"net":474.0,"ocf":2155.0,"capex":978.0,"fcf":1177.0,"margin":0.020168622912878163},{"fy":2026,"end":"2026-10-03","weeks":53,"sales":56419.0,"op":1100.0,"net":453.0,"ocf":2433.0,"capex":770.0,"fcf":1663.0,"margin":0.019496977968414896}],"segments":[{"fy":2024,"segment":"Beef","sales":20479.0,"external":20034.0,"op":-246.0,"margin":-0.012012305288344157},{"fy":2024,"segment":"Pork","sales":5903.0,"external":4744.0,"op":26.0,"margin":0.004404540064374047},{"fy":2024,"segment":"Chicken","sales":16425.0,"external":16327.0,"op":1397.0,"margin":0.08505327245053272},{"fy":2024,"segment":"Prepared Foods","sales":9851.0,"external":9851.0,"op":1224.0,"margin":0.12425134504111257},{"fy":2024,"segment":"International","sales":2353.0,"external":2353.0,"op":28.0,"margin":0.011899702507437314},{"fy":2025,"segment":"Beef","sales":21623.0,"external":21105.0,"op":-984.0,"margin":-0.045507098922443694},{"fy":2025,"segment":"Pork","sales":5781.0,"external":4381.0,"op":-141.0,"margin":-0.024390243902439025},{"fy":2025,"segment":"Chicken","sales":16837.0,"external":16734.0,"op":1860.0,"margin":0.11047098651778821},{"fy":2025,"segment":"Prepared Foods","sales":9930.0,"external":9930.0,"op":1248.0,"margin":0.1256797583081571},{"fy":2025,"segment":"International","sales":2291.0,"external":2291.0,"op":155.0,"margin":0.06765604539502401},{"fy":2026,"segment":"Beef","sales":21662.0,"external":21104.0,"op":-1215.0,"margin":-0.056089003785430705},{"fy":2026,"segment":"Pork","sales":6328.0,"external":4922.0,"op":137.0,"margin":0.021649810366624524},{"fy":2026,"segment":"Chicken","sales":17564.0,"external":17471.0,"op":1749.0,"margin":0.09957868367114553},{"fy":2026,"segment":"Prepared Foods","sales":10495.0,"external":10495.0,"op":1326.0,"margin":0.12634587898999525},{"fy":2026,"segment":"International","sales":2427.0,"external":2427.0,"op":179.0,"margin":0.07375360527400082}],"segmentNames":["Beef","Pork","Chicken","Prepared Foods","International"]}</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("embedded-data").textContent);
+const $=s=>document.getElementById(s);
+const fySel=$("fy"), segSel=$("segment");
+const numbers=new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
+const pct=new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt=(n, percent=false)=>n===null||!Number.isFinite(n)?"—":(n<0?"(":"")+
+    (percent?pct.format(Math.abs(n)*100)+"%":numbers.format(Math.abs(n)))+(n<0?")":"");
+const colors={navy:"#12233f",teal:"#067a71",blue:"#245ab2",orange:"#ae561e",line:"#d8e1ed",muted:"#4a5b72"};
+const svgNS="http://www.w3.org/2000/svg";
+function node(tag, attrs, val) {
+  const n=document.createElementNS(svgNS,tag);
+  for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,v);
+  if(val!==undefined) n.textContent=val;
+  return n;
+}
+function option(sel,value,label) {
+  const opt=document.createElement("option");opt.value=value;opt.textContent=label;sel.append(opt);
+}
+function niceStep(target) {
+  const power=Math.pow(10,Math.floor(Math.log10(target||1)));
+  const v=target/power;
+  return (v<=1?1:v<=2?2:v<=2.5?2.5:v<=5?5:10)*power;
+}
+function chart(id, series, cats, info, selected, percent=false) {
+  const svg=$(id);
+  svg.replaceChildren();
+  svg.setAttribute("viewBox","0 0 560 235");
+  svg.setAttribute("role","img");
+  let detail=info+": "+series.map(s=>s.title+" "+cats.map((y,i)=>"FY"+y+" "+fmt(s.values[i],percent)).join(", ")).join("; ");
+  svg.setAttribute("aria-label",detail);
+  svg.append(node("title",{},detail));
+  const W=560,H=235,L=65,R=18,T=18,B=30;
+  const vv=series.flatMap(s=>s.values).filter(Number.isFinite);
+  let vmin=Math.min(0,...vv),vmax=Math.max(0,...vv);
+  const step=niceStep((vmax-vmin)/5);
+  vmin=Math.floor(vmin/step)*step;vmax=Math.ceil(vmax/step)*step;
+  if(vmin===vmax) vmax=vmin+step;
+  const width=W-L-R,height=H-T-B;
+  const y=v=>T+(1-(v-vmin)/(vmax-vmin))*height;
+  const chartTick=v=>percent?(Math.round(v*1000)/10)+"%":(v<0?"−":"")+numbers.format(Math.abs(v));
+  for(let v=vmin,i=0;v<=vmax+step/100 && i<12;v+=step,i++) {
+    const zero=Math.abs(v)<step/100;
+    svg.append(node("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:zero?"#827d89":colors.line,"stroke-width":zero?1.5:1}));
+    svg.append(node("text",{x:L-8,y:y(v)+4,"font-size":12,fill:colors.muted,"text-anchor":"end"},chartTick(zero?0:v)));
+  }
+  const base=y(0), span=width/cats.length;
+  cats.forEach((year,i)=>{
+    const mid=L+span*(i+.5);
+    if(year===selected) svg.append(node("rect",{x:L+span*i+4,y:T,width:span-8,height,rx:4,fill:"#e2f3ee","fill-opacity":.45}));
+    svg.append(node("text",{x:mid,y:H-8,"text-anchor":"middle","font-size":12,fill:colors.muted,"font-weight":year===selected?750:400},"FY"+year));
+    const widthEach=Math.min(43,span*.62/series.length);
+    series.forEach((s,idx)=>{
+      const val=s.values[i];
+      if(!Number.isFinite(val))return;
+      const bar=node("rect",{x:mid+(idx-series.length/2)*widthEach+2,
+        y:Math.min(y(val),base),width:widthEach-4,height:Math.max(Math.abs(y(val)-base),1),rx:2,
+        fill:series.length===1&&year===selected?colors.navy:s.color});
+      bar.append(node("title",{},"FY"+year+" "+s.title+": "+fmt(val,percent)));
+      svg.append(bar);
+      if(series.length===1) svg.append(node("text",{x:mid,y:y(val)+(val<0?13:-5),
+        "text-anchor":"middle","font-size":11,"font-weight":650,fill:colors.navy},fmt(val,percent)));
+    });
+  });
+}
+function render() {
+  const fy=+fySel.value, segment=segSel.value, annual=data.annual;
+  const a=annual.find(x=>x.fy===fy), prev=annual.find(x=>x.fy===fy-1);
+  const years=annual.map(x=>x.fy);
+  $("period-note").textContent="Fiscal period ended "+a.end+" · "+a.weeks+" weeks";
+  const salesYoy=prev?((a.sales-prev.sales)/prev.sales):null;
+  const kpis=[
+   ["Net sales",fmt(a.sales),salesYoy===null?"USDm · no earlier year displayed":"USDm · YoY "+(salesYoy>0?"+":"")+fmt(salesYoy,true)],
+   ["Operating income",fmt(a.op),"Consolidated · USDm"],
+   ["Operating margin",fmt(a.margin,true),"Operating income ÷ net sales"],
+   ["Free cash flow proxy",fmt(a.fcf),"Operating cash flow less capex · USDm"]];
+  $("kpis").replaceChildren(...kpis.map(([title,val,note])=>{
+    const el=document.createElement("article");el.className="card";
+    for(const [tag,txt] of [["h2",title],["strong",val],["small",note]]){
+      const n=document.createElement(tag);n.textContent=txt;el.append(n);
+    }
+    return el;
+  }));
+  let rows=data.segments.filter(x=>x.fy===fy), tbody=$("segment-rows");
+  tbody.replaceChildren();
+  $("segment-caption").textContent="FY"+fy+" segment performance. USD millions except margins.";
+  $("segments-note").textContent=rows.length?"Segment detail for fiscal year "+fy:"Segment detail is unavailable for fiscal year "+fy;
+  if(!rows.length) {
+    const row=tbody.insertRow(), c=row.insertCell();
+    c.colSpan=5;c.textContent="This extract has no segment rows for FY"+fy+". Select FY2024–FY2026.";
+  }
+  for(const a of rows){
+    const row=tbody.insertRow();
+    if(a.segment==="Chicken")row.className="chicken";
+    const header=document.createElement("th");header.scope="row";header.textContent=a.segment;row.append(header);
+    for(const [val,percent] of [[a.sales,false],[a.external,false],[a.op,false],[a.margin,true]]){
+      const n=row.insertCell();if(val<0)n.className="neg";n.textContent=fmt(val,percent);
+    }
+  }
+  chart("sales-chart",[{title:"Net sales",color:colors.blue,values:annual.map(x=>x.sales)}],years,"Net sales in millions",fy);
+  chart("op-chart",[{title:"Operating income",color:colors.teal,values:annual.map(x=>x.op)}],years,"Operating income in millions",fy);
+  const seg=data.segments.filter(x=>x.segment===segment);
+  $("spotlight-title").textContent=segment+" operating margin";
+  chart("segment-chart",[{title:"Operating margin",color:colors.teal,values:seg.map(x=>x.margin)}],
+        seg.map(x=>x.fy),segment+" operating margin",fy,true);
+  chart("cash-chart",[
+        {title:"Operating cash flow",color:colors.teal,values:annual.map(x=>x.ocf)},
+        {title:"Capital expenditures",color:colors.orange,values:annual.map(x=>x.capex)}],years,"Cash flow and capital expenditures in millions",fy);
+}
+for(const a of data.annual)option(fySel,a.fy,"FY"+a.fy);
+for(const name of data.segmentNames)option(segSel,name,name);
+fySel.value=String(data.annual.at(-1).fy);
+segSel.value="Chicken";
+fySel.addEventListener("change",render);
+segSel.addEventListener("change",render);
+render();
+</script>
+</body>
+</html>
