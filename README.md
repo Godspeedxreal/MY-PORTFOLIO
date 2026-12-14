@@ -92,6 +92,16 @@ An independent case study of Tyson Foods’ published filings. It tracks five ye
 
 [Open the interactive dashboard](https://godspeedxreal.github.io/MY-PORTFOLIO/projects/tyson-foods/) · [View the case study and Excel workbook](https://github.com/Godspeedxreal/tyson-foods-performance-dashboard)
 
+### 5. WEBENIQ Digital Solutions
+
+**Web development** · Astro · JavaScript · Cloudflare Pages
+
+I built and launched WEBENIQ for my web development business. Customers can compare website packages in NGN or USD. I fixed a gap between pricing and enquiries so customers no longer have to repeat their package and currency when they open an email or WhatsApp draft.
+
+I tested the Launch package in NGN and the Growth package in USD on both channels, first in preview and then on the live site.
+
+[Visit WEBENIQ](https://webeniq.pages.dev/) · [Try the pricing and quote flow](https://webeniq.pages.dev/pricing/)
+
 ### More Projects in Progress
 
 I am developing additional Power BI and SQL case studies. New projects will be published as they are completed, with their business questions, data preparation steps, analysis, visualizations, and findings.
