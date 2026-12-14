@@ -25,7 +25,7 @@ I enjoy transforming raw information into useful insights—cleaning and organiz
 - 🎯 **Career interests:** Data Analysis, Business Intelligence, Reporting, and Dashboard Development
 - 📚 **Current focus:** Strengthening Power BI, DAX, SQL, and analytical storytelling
 
-## 🧰 Technical Skills & Tools
+## 🧰 Skills & Tools
 
 <div align="center">
 
@@ -43,9 +43,13 @@ I enjoy transforming raw information into useful insights—cleaning and organiz
 | Spreadsheet analysis | Excel formulas, PivotTables, PivotCharts |
 | Business intelligence | Power BI reports, KPI dashboards |
 | Data modelling & calculations | Power Pivot, DAX measures, calculated columns |
-| Data preparation | Data cleaning, transformation, validation |
+| Data preparation | Power Query, data cleaning, transformation, validation |
 | Data querying | SQL fundamentals |
 | Communication | Data visualization, reporting, insight presentation |
+| Web development | Responsive layouts, Astro, JavaScript, Cloudflare Pages |
+| Product design | Requirements, user roles, dashboard prototyping |
+| Poultry operations | Flock supervision, production records, feed and mortality tracking |
+| Sales & customer service | Product enquiries, customer communication, sales records |
 
 ## 📊 Featured Projects
 
@@ -101,6 +105,16 @@ I built and launched WEBENIQ for my web development business. Customers can comp
 I tested the Launch package in NGN and the Growth package in USD on both channels, first in preview and then on the live site.
 
 [Visit WEBENIQ](https://webeniq.pages.dev/) · [Try the pricing and quote flow](https://webeniq.pages.dev/pricing/)
+
+### 6. Farmeniq — Poultry Farm Management
+
+**Founder & Product Designer · Under development**
+
+My work supervising poultry flocks inspired Farmeniq. I designed the prototype so farm managers can compare feed use, egg production and mortality by pen, then review sales and costs alongside those records.
+
+AI-assisted insights, forecasting and automated reports are planned.
+
+[View the Farmeniq prototype](https://farmeniq.vercel.app/)
 
 ### More Projects in Progress
 
